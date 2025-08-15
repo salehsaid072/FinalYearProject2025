@@ -6,9 +6,9 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin") apply false
 }
 
-subprojects {
+allprojects {
     repositories {
-        google()
+        google() // <-- Make sure this is present
         mavenCentral()
     }
 }

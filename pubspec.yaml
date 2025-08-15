@@ -57,7 +57,7 @@ dependencies:
   cloudinary_public: ^0.23.1
   mime: ^1.0.5
   cupertino_icons: ^1.0.8
-  image_picker_web: ^3.0.3
+  image_picker_web: ^4.0.0
 
 dev_dependencies:
   flutter_test:
