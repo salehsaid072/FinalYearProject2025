@@ -1,5 +1,6 @@
 import 'package:agrimarket_hub/admin/admin_home_page.dart';
 import 'package:agrimarket_hub/admin/admin_login_page.dart';
+import 'package:agrimarket_hub/admin/admin_products_page.dart';
 import 'package:agrimarket_hub/admin/category_management.dart';
 import 'package:agrimarket_hub/admin/manage_users_page.dart';
 import 'package:agrimarket_hub/admin/user_verification_page.dart';
@@ -98,6 +99,7 @@ class AgriMarketApp extends StatelessWidget {
         
         // Admin routes
         '/admin_login': (context) => const AdminLoginPage(),
+        '/admin_products': (context) => const AdminProductsPage(),
         '/admin_home': (context) => const AdminHomePage(),
         '/manage_users': (context) =>  ManageUsersPage(),
         '/categories': (context) => const CategoryManagement(),

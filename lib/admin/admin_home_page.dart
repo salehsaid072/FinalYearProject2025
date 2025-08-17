@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'user_verification_page.dart';
 
 class AdminHomePage extends StatelessWidget {
   const AdminHomePage({super.key});
@@ -10,15 +9,22 @@ class AdminHomePage extends StatelessWidget {
       backgroundColor: Colors.teal.shade50,
       appBar: AppBar(
         backgroundColor: Colors.teal,
-        title: Row(
-          children: [
-            Image.asset('assets/images/logo.png', height: 30), // Logo ndogo kwenye AppBar
-            const SizedBox(width: 10),
-            const Text(
-              'AgriMarket Hub - Admin',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-            ),
-          ],
+        title: Container(
+          constraints: const BoxConstraints(maxWidth: 300),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Image.asset('assets/images/logo.png', height: 30, width: 30, fit: BoxFit.contain),
+              const SizedBox(width: 10),
+              const Flexible(
+                child: Text(
+                  'AgriMarket Hub - Admin',
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
         ),
         centerTitle: true,
         actions: [
@@ -73,24 +79,7 @@ class AdminHomePage extends StatelessWidget {
                 Navigator.pop(context);
               },
             ),
-            ListTile(
-              leading: const Icon(Icons.analytics, color: Colors.teal),
-              title: const Text('Analytics'),
-              onTap: () {
-                try {
-                  Navigator.pop(context);
-                  Navigator.pushNamed(context, '/admin_login');
-              Navigator.of(context).popUntil((route) => route.isFirst);
-                } catch (e) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Error navigating to Analytics: ${e.toString()}'),
-                      backgroundColor: Colors.red,
-                    ),
-                  );
-                }
-              },
-            ),
+            // Removed Analytics tile
             ListTile(
               leading: const Icon(Icons.category, color: Colors.teal),
               title: const Text('Categories'),
@@ -116,20 +105,13 @@ class AdminHomePage extends StatelessWidget {
                 Navigator.pushNamed(context, '/manage_users');
               },
             ),
-            ListTile(
-              leading: const Icon(Icons.verified_user, color: Colors.teal),
-              title: const Text('User Verification'),
-              onTap: () {
-                Navigator.pop(context);
-                Navigator.pushNamed(context, '/user_verification');
-              },
-            ),
+            // Removed User Verification tile
             ListTile(
               leading: const Icon(Icons.shopping_bag, color: Colors.teal),
               title: const Text('Products'),
               onTap: () {
                 Navigator.pop(context);
-                Navigator.pushNamed(context, '/products');
+                Navigator.pushNamed(context, '/admin_products');
               },
             ),
             const Divider(),
@@ -184,17 +166,10 @@ class AdminHomePage extends StatelessWidget {
             Expanded(
               child: GridView.count(
                 crossAxisCount: 2,
+            childAspectRatio: 1.2,
                 crossAxisSpacing: 10,
                 mainAxisSpacing: 10,
                 children: [
-                  _buildAdminCard(
-                    context,
-                    'Analytics',
-                    Icons.analytics,
-                    Colors.blue,
-                    'View sales and user statistics',
-                    () => Navigator.pushNamed(context, '/analytics'),
-                  ),
                   _buildAdminCard(
                     context,
                     'Manage Users',
@@ -213,22 +188,11 @@ class AdminHomePage extends StatelessWidget {
                   ),
                   _buildAdminCard(
                     context,
-                    'User Verification',
-                    Icons.verified_user,
-                    Colors.purple,
-                    'Verify new user registrations',
-                    () => Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => const UserVerificationPage()),
-                    ),
-                  ),
-                  _buildAdminCard(
-                    context,
                     'Products',
                     Icons.shopping_bag,
                     Colors.amber,
                     'Manage all marketplace products',
-                    () => Navigator.pushNamed(context, '/products'),
+                    () => Navigator.pushNamed(context, '/admin_products'),
                   ),
                   _buildAdminCard(
                     context,

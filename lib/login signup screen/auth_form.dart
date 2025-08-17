@@ -105,15 +105,16 @@ class _AuthFormState extends State<AuthForm> {
           ),
         );
         
-        // Get current user profile after signup
-        final user = await widget.authService.getCurrentUser();
-        
-        // Redirect based on user type
-        Navigator.pushNamedAndRemoveUntil(
-          context,
-          user.userType == 'buyer' ? '/buyer_home' : '/farmer_home',
-          (route) => false,
+        // After successful signup, show success message and navigate to login
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Registration successful! Please login with your credentials.'),
+            backgroundColor: Colors.green,
+          ),
         );
+        
+        // Switch to login form
+        widget.onSwitchMode();
       }
     } catch (e) {
       _showError(e);
